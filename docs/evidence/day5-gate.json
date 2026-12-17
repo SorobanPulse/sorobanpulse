@@ -1,0 +1,104 @@
+{
+  "txHash": "e96c1c44bcd7acbb2d9239ae91d22ab93f8593765fbb32f8ff46539a1e7940ff",
+  "stellarExpert": "https://stellar.expert/explorer/testnet/tx/e96c1c44bcd7acbb2d9239ae91d22ab93f8593765fbb32f8ff46539a1e7940ff",
+  "merchantEvents": [
+    {
+      "kind": "request",
+      "occurred_at": "2026-12-14T10:55:03.168Z",
+      "network": null,
+      "asset": null,
+      "pay_to": null,
+      "amount": null,
+      "payer": null,
+      "payment_id": null,
+      "tx_hash": null
+    },
+    {
+      "kind": "quoted",
+      "occurred_at": "2026-12-14T10:55:03.217Z",
+      "network": "stellar:testnet",
+      "asset": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+      "pay_to": "GBPPR7A63LNMZTJRUYZDBXJVDTD3CLKFRPNYNL2ELHYSM5EXU7L3SKEW",
+      "amount": "100000",
+      "payer": null,
+      "payment_id": null,
+      "tx_hash": null
+    },
+    {
+      "kind": "request",
+      "occurred_at": "2026-12-14T10:55:05.524Z",
+      "network": null,
+      "asset": null,
+      "pay_to": null,
+      "amount": null,
+      "payer": "GCXQSNNFMC7MTNIZ7RFYQXSTE23D7EY7BFXBPMMJIXMLU3I2SILQXIK5",
+      "payment_id": null,
+      "tx_hash": null
+    },
+    {
+      "kind": "quoted",
+      "occurred_at": "2026-12-14T10:55:05.556Z",
+      "network": "stellar:testnet",
+      "asset": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+      "pay_to": "GBPPR7A63LNMZTJRUYZDBXJVDTD3CLKFRPNYNL2ELHYSM5EXU7L3SKEW",
+      "amount": "100000",
+      "payer": null,
+      "payment_id": null,
+      "tx_hash": null
+    },
+    {
+      "kind": "verified",
+      "occurred_at": "2026-12-14T10:55:06.078Z",
+      "network": "stellar:testnet",
+      "asset": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+      "pay_to": "GBPPR7A63LNMZTJRUYZDBXJVDTD3CLKFRPNYNL2ELHYSM5EXU7L3SKEW",
+      "amount": "100000",
+      "payer": "GCXQSNNFMC7MTNIZ7RFYQXSTE23D7EY7BFXBPMMJIXMLU3I2SILQXIK5",
+      "payment_id": null,
+      "tx_hash": null
+    },
+    {
+      "kind": "settled",
+      "occurred_at": "2026-12-14T10:55:08.696Z",
+      "network": "stellar:testnet",
+      "asset": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+      "pay_to": "GBPPR7A63LNMZTJRUYZDBXJVDTD3CLKFRPNYNL2ELHYSM5EXU7L3SKEW",
+      "amount": "100000",
+      "payer": "GCXQSNNFMC7MTNIZ7RFYQXSTE23D7EY7BFXBPMMJIXMLU3I2SILQXIK5",
+      "payment_id": null,
+      "tx_hash": "e96c1c44bcd7acbb2d9239ae91d22ab93f8593765fbb32f8ff46539a1e7940ff"
+    }
+  ],
+  "transfer": {
+    "eventId": "0026819541027909632-0000000000",
+    "ledger": 6244411,
+    "closedAt": "2026-12-14T10:55:08.000Z",
+    "txHash": "e96c1c44bcd7acbb2d9239ae91d22ab93f8593765fbb32f8ff46539a1e7940ff",
+    "opIndex": 0,
+    "contractId": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+    "kind": "transfer",
+    "asset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+    "from": "GCXQSNNFMC7MTNIZ7RFYQXSTE23D7EY7BFXBPMMJIXMLU3I2SILQXIK5",
+    "to": "GBPPR7A63LNMZTJRUYZDBXJVDTD3CLKFRPNYNL2ELHYSM5EXU7L3SKEW",
+    "amount": "100000",
+    "toMuxedId": null,
+    "memoType": "none",
+    "memo": null,
+    "feePayer": "GC5OLUZ4WANPN6VT7YGTK2SRMZG762KOVKJXHWIO4K57UBASO2FMNRET",
+    "feeCharged": "11737",
+    "authNonce": "2586644935847862410"
+  },
+  "match": [
+    {
+      "merchantEventId": "582",
+      "txHash": "e96c1c44bcd7acbb2d9239ae91d22ab93f8593765fbb32f8ff46539a1e7940ff",
+      "transferEventId": "0026819541027909632-0000000000",
+      "settledAt": "2026-12-14T10:55:08.000Z",
+      "status": "MATCHED",
+      "reasons": []
+    }
+  ],
+  "feePayerIsFacilitator": true,
+  "settleToIngestedMs": 14699,
+  "ingestEventsPerSec": 0.06375111564452378
+}

@@ -1,0 +1,206 @@
+{
+  "startedAt": "2026-12-14T10:56:25.662Z",
+  "payments": [
+    {
+      "merchantId": "live-acme",
+      "path": "/weather",
+      "status": 200,
+      "txHash": "9e1fb25cea13f0a9d11176a65647cd31b0ed59da3a0d5a6601208a6a4a5c88f8"
+    },
+    {
+      "merchantId": "live-acme",
+      "path": "/report?fail=1",
+      "status": 500,
+      "txHash": "51fd9b4f49c8b20f3033c08327fcbe6ee812ee2d3bd92ba2580d5986e5a55de9"
+    },
+    {
+      "merchantId": "live-globex",
+      "path": "/weather",
+      "status": 200,
+      "txHash": "c6f1bfdbe7edf8eba1a4cbc230082456b553bef9cab4f5beceffecdd78d84654"
+    }
+  ],
+  "stellarExpert": [
+    "https://stellar.expert/explorer/testnet/tx/51fd9b4f49c8b20f3033c08327fcbe6ee812ee2d3bd92ba2580d5986e5a55de9",
+    "https://stellar.expert/explorer/testnet/tx/9e1fb25cea13f0a9d11176a65647cd31b0ed59da3a0d5a6601208a6a4a5c88f8",
+    "https://stellar.expert/explorer/testnet/tx/c6f1bfdbe7edf8eba1a4cbc230082456b553bef9cab4f5beceffecdd78d84654"
+  ],
+  "flagged": [
+    {
+      "key": "auth:GCXQSNNFMC7MTNIZ7RFYQXSTE23D7EY7BFXBPMMJIXMLU3I2SILQXIK5:3024017649475427155",
+      "status": "PAID_BUT_REJECTED",
+      "reasons": [],
+      "transfers": [
+        {
+          "eventId": "0026819622632210432-0000000000",
+          "ledger": 6244430,
+          "closedAt": "2026-12-14T10:56:43.000Z",
+          "txHash": "51fd9b4f49c8b20f3033c08327fcbe6ee812ee2d3bd92ba2580d5986e5a55de9",
+          "opIndex": 0,
+          "contractId": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+          "kind": "transfer",
+          "asset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+          "from": "GCXQSNNFMC7MTNIZ7RFYQXSTE23D7EY7BFXBPMMJIXMLU3I2SILQXIK5",
+          "to": "GBPPR7A63LNMZTJRUYZDBXJVDTD3CLKFRPNYNL2ELHYSM5EXU7L3SKEW",
+          "amount": "200000",
+          "toMuxedId": null,
+          "memoType": "none",
+          "memo": null,
+          "feePayer": "GC5OLUZ4WANPN6VT7YGTK2SRMZG762KOVKJXHWIO4K57UBASO2FMNRET",
+          "feeCharged": "11737",
+          "authNonce": "3024017649475427155"
+        }
+      ],
+      "resolution": null,
+      "endpoint": "/report",
+      "payer": "GCXQSNNFMC7MTNIZ7RFYQXSTE23D7EY7BFXBPMMJIXMLU3I2SILQXIK5",
+      "facilitator": null,
+      "paymentId": null,
+      "network": "stellar:testnet",
+      "asset": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+      "payTo": "GBPPR7A63LNMZTJRUYZDBXJVDTD3CLKFRPNYNL2ELHYSM5EXU7L3SKEW",
+      "amount": "200000",
+      "attempts": 1,
+      "txHashes": [
+        "51fd9b4f49c8b20f3033c08327fcbe6ee812ee2d3bd92ba2580d5986e5a55de9"
+      ],
+      "feeSponsor": "GC5OLUZ4WANPN6VT7YGTK2SRMZG762KOVKJXHWIO4K57UBASO2FMNRET",
+      "settledAt": "2026-12-14T10:56:43.000Z",
+      "sourceErrors": [
+        "handler_failed (HTTP 500)"
+      ]
+    }
+  ],
+  "resolved": [
+    "auth:GCXQSNNFMC7MTNIZ7RFYQXSTE23D7EY7BFXBPMMJIXMLU3I2SILQXIK5:3024017649475427155"
+  ],
+  "replay": {
+    "reports": [
+      {
+        "status": "ok",
+        "pages": 2,
+        "inserted": 0,
+        "duplicates": 2,
+        "skipped": {},
+        "issues": 0,
+        "gaps": [],
+        "lastLedger": 6244433,
+        "startedAt": "2026-12-14T10:56:57.838Z",
+        "finishedAt": "2026-12-14T10:56:59.102Z"
+      },
+      {
+        "status": "ok",
+        "pages": 1,
+        "inserted": 0,
+        "duplicates": 1,
+        "skipped": {},
+        "issues": 0,
+        "gaps": [],
+        "lastLedger": 6244433,
+        "startedAt": "2026-12-14T10:56:59.102Z",
+        "finishedAt": "2026-12-14T10:56:59.902Z"
+      }
+    ],
+    "identical": true
+  },
+  "totals": {
+    "live-acme": {
+      "requests": 2,
+      "unpaidRequests": 2,
+      "byStatus": {
+        "PAID_DELIVERED": {
+          "count": 1,
+          "onChainAmount": "100000",
+          "requestedAmount": "100000"
+        },
+        "PAID_BUT_REJECTED": {
+          "count": 1,
+          "onChainAmount": "200000",
+          "requestedAmount": "200000"
+        },
+        "UNCONFIRMED": {
+          "count": 0,
+          "onChainAmount": "0",
+          "requestedAmount": "0"
+        },
+        "SETTLEMENT_UNRESOLVED": {
+          "count": 0,
+          "onChainAmount": "0",
+          "requestedAmount": "0"
+        },
+        "MISMATCH": {
+          "count": 0,
+          "onChainAmount": "0",
+          "requestedAmount": "0"
+        },
+        "DUPLICATE_PAYMENT": {
+          "count": 0,
+          "onChainAmount": "0",
+          "requestedAmount": "0"
+        },
+        "NOT_PAID": {
+          "count": 0,
+          "onChainAmount": "0",
+          "requestedAmount": "0"
+        }
+      },
+      "receipts": {
+        "count": 1,
+        "amount": "100000"
+      },
+      "queue": {
+        "open": 0,
+        "resolved": 1
+      }
+    },
+    "live-globex": {
+      "requests": 1,
+      "unpaidRequests": 1,
+      "byStatus": {
+        "PAID_DELIVERED": {
+          "count": 1,
+          "onChainAmount": "100000",
+          "requestedAmount": "100000"
+        },
+        "PAID_BUT_REJECTED": {
+          "count": 0,
+          "onChainAmount": "0",
+          "requestedAmount": "0"
+        },
+        "UNCONFIRMED": {
+          "count": 0,
+          "onChainAmount": "0",
+          "requestedAmount": "0"
+        },
+        "SETTLEMENT_UNRESOLVED": {
+          "count": 0,
+          "onChainAmount": "0",
+          "requestedAmount": "0"
+        },
+        "MISMATCH": {
+          "count": 0,
+          "onChainAmount": "0",
+          "requestedAmount": "0"
+        },
+        "DUPLICATE_PAYMENT": {
+          "count": 0,
+          "onChainAmount": "0",
+          "requestedAmount": "0"
+        },
+        "NOT_PAID": {
+          "count": 0,
+          "onChainAmount": "0",
+          "requestedAmount": "0"
+        }
+      },
+      "receipts": {
+        "count": 1,
+        "amount": "100000"
+      },
+      "queue": {
+        "open": 0,
+        "resolved": 0
+      }
+    }
+  }
+}

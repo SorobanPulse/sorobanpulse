@@ -1,0 +1,470 @@
+{
+  "generatedAt": "2026-12-14T06:47:08.902Z",
+  "seed": 2026,
+  "events": 2000,
+  "stats": {
+    "payments": 400,
+    "duplicateMerchantEvents": 103,
+    "duplicateChainEvents": 17,
+    "delayedSettlements": 74
+  },
+  "expected": {
+    "acme-weather": {
+      "PAID_DELIVERED": 147,
+      "PAID_BUT_REJECTED": 34,
+      "UNCONFIRMED": 8,
+      "SETTLEMENT_UNRESOLVED": 13,
+      "MISMATCH": 6,
+      "DUPLICATE_PAYMENT": 7,
+      "NOT_PAID": 46
+    },
+    "globex-data": {
+      "PAID_DELIVERED": 74,
+      "PAID_BUT_REJECTED": 22,
+      "UNCONFIRMED": 6,
+      "SETTLEMENT_UNRESOLVED": 8,
+      "MISMATCH": 4,
+      "DUPLICATE_PAYMENT": 5,
+      "NOT_PAID": 20
+    }
+  },
+  "identicalTotals": true,
+  "runs": [
+    {
+      "schema": "replay_a",
+      "orderSeed": 1,
+      "crashAfter": null,
+      "events": 2000,
+      "stepsApplied": 1718,
+      "durationMs": 831,
+      "eventsPerSec": 2407,
+      "totals": {
+        "acme-weather": {
+          "requests": 261,
+          "unpaidRequests": 99,
+          "byStatus": {
+            "PAID_DELIVERED": {
+              "count": 147,
+              "onChainAmount": "17750000",
+              "requestedAmount": "17750000"
+            },
+            "PAID_BUT_REJECTED": {
+              "count": 34,
+              "onChainAmount": "4150000",
+              "requestedAmount": "4150000"
+            },
+            "UNCONFIRMED": {
+              "count": 8,
+              "onChainAmount": "0",
+              "requestedAmount": "1000000"
+            },
+            "SETTLEMENT_UNRESOLVED": {
+              "count": 13,
+              "onChainAmount": "0",
+              "requestedAmount": "1500000"
+            },
+            "MISMATCH": {
+              "count": 6,
+              "onChainAmount": "0",
+              "requestedAmount": "600000"
+            },
+            "DUPLICATE_PAYMENT": {
+              "count": 7,
+              "onChainAmount": "2300000",
+              "requestedAmount": "1150000"
+            },
+            "NOT_PAID": {
+              "count": 46,
+              "onChainAmount": "0",
+              "requestedAmount": "4900000"
+            }
+          },
+          "receipts": {
+            "count": 147,
+            "amount": "17750000"
+          },
+          "queue": {
+            "open": 68,
+            "resolved": 0
+          }
+        },
+        "globex-data": {
+          "requests": 139,
+          "unpaidRequests": 53,
+          "byStatus": {
+            "PAID_DELIVERED": {
+              "count": 74,
+              "onChainAmount": "9800000",
+              "requestedAmount": "9800000"
+            },
+            "PAID_BUT_REJECTED": {
+              "count": 22,
+              "onChainAmount": "2700000",
+              "requestedAmount": "2700000"
+            },
+            "UNCONFIRMED": {
+              "count": 6,
+              "onChainAmount": "0",
+              "requestedAmount": "1000000"
+            },
+            "SETTLEMENT_UNRESOLVED": {
+              "count": 8,
+              "onChainAmount": "0",
+              "requestedAmount": "950000"
+            },
+            "MISMATCH": {
+              "count": 4,
+              "onChainAmount": "0",
+              "requestedAmount": "550000"
+            },
+            "DUPLICATE_PAYMENT": {
+              "count": 5,
+              "onChainAmount": "1400000",
+              "requestedAmount": "700000"
+            },
+            "NOT_PAID": {
+              "count": 20,
+              "onChainAmount": "0",
+              "requestedAmount": "2450000"
+            }
+          },
+          "receipts": {
+            "count": 74,
+            "amount": "9800000"
+          },
+          "queue": {
+            "open": 45,
+            "resolved": 0
+          }
+        }
+      }
+    },
+    {
+      "schema": "replay_b",
+      "orderSeed": 2,
+      "crashAfter": null,
+      "events": 2000,
+      "stepsApplied": 1718,
+      "durationMs": 825,
+      "eventsPerSec": 2424,
+      "totals": {
+        "acme-weather": {
+          "requests": 261,
+          "unpaidRequests": 99,
+          "byStatus": {
+            "PAID_DELIVERED": {
+              "count": 147,
+              "onChainAmount": "17750000",
+              "requestedAmount": "17750000"
+            },
+            "PAID_BUT_REJECTED": {
+              "count": 34,
+              "onChainAmount": "4150000",
+              "requestedAmount": "4150000"
+            },
+            "UNCONFIRMED": {
+              "count": 8,
+              "onChainAmount": "0",
+              "requestedAmount": "1000000"
+            },
+            "SETTLEMENT_UNRESOLVED": {
+              "count": 13,
+              "onChainAmount": "0",
+              "requestedAmount": "1500000"
+            },
+            "MISMATCH": {
+              "count": 6,
+              "onChainAmount": "0",
+              "requestedAmount": "600000"
+            },
+            "DUPLICATE_PAYMENT": {
+              "count": 7,
+              "onChainAmount": "2300000",
+              "requestedAmount": "1150000"
+            },
+            "NOT_PAID": {
+              "count": 46,
+              "onChainAmount": "0",
+              "requestedAmount": "4900000"
+            }
+          },
+          "receipts": {
+            "count": 147,
+            "amount": "17750000"
+          },
+          "queue": {
+            "open": 68,
+            "resolved": 0
+          }
+        },
+        "globex-data": {
+          "requests": 139,
+          "unpaidRequests": 53,
+          "byStatus": {
+            "PAID_DELIVERED": {
+              "count": 74,
+              "onChainAmount": "9800000",
+              "requestedAmount": "9800000"
+            },
+            "PAID_BUT_REJECTED": {
+              "count": 22,
+              "onChainAmount": "2700000",
+              "requestedAmount": "2700000"
+            },
+            "UNCONFIRMED": {
+              "count": 6,
+              "onChainAmount": "0",
+              "requestedAmount": "1000000"
+            },
+            "SETTLEMENT_UNRESOLVED": {
+              "count": 8,
+              "onChainAmount": "0",
+              "requestedAmount": "950000"
+            },
+            "MISMATCH": {
+              "count": 4,
+              "onChainAmount": "0",
+              "requestedAmount": "550000"
+            },
+            "DUPLICATE_PAYMENT": {
+              "count": 5,
+              "onChainAmount": "1400000",
+              "requestedAmount": "700000"
+            },
+            "NOT_PAID": {
+              "count": 20,
+              "onChainAmount": "0",
+              "requestedAmount": "2450000"
+            }
+          },
+          "receipts": {
+            "count": 74,
+            "amount": "9800000"
+          },
+          "queue": {
+            "open": 45,
+            "resolved": 0
+          }
+        }
+      }
+    },
+    {
+      "schema": "replay_c",
+      "orderSeed": 3,
+      "crashAfter": 1000,
+      "events": 2000,
+      "stepsApplied": 2718,
+      "durationMs": 776,
+      "eventsPerSec": 2577,
+      "totals": {
+        "acme-weather": {
+          "requests": 261,
+          "unpaidRequests": 99,
+          "byStatus": {
+            "PAID_DELIVERED": {
+              "count": 147,
+              "onChainAmount": "17750000",
+              "requestedAmount": "17750000"
+            },
+            "PAID_BUT_REJECTED": {
+              "count": 34,
+              "onChainAmount": "4150000",
+              "requestedAmount": "4150000"
+            },
+            "UNCONFIRMED": {
+              "count": 8,
+              "onChainAmount": "0",
+              "requestedAmount": "1000000"
+            },
+            "SETTLEMENT_UNRESOLVED": {
+              "count": 13,
+              "onChainAmount": "0",
+              "requestedAmount": "1500000"
+            },
+            "MISMATCH": {
+              "count": 6,
+              "onChainAmount": "0",
+              "requestedAmount": "600000"
+            },
+            "DUPLICATE_PAYMENT": {
+              "count": 7,
+              "onChainAmount": "2300000",
+              "requestedAmount": "1150000"
+            },
+            "NOT_PAID": {
+              "count": 46,
+              "onChainAmount": "0",
+              "requestedAmount": "4900000"
+            }
+          },
+          "receipts": {
+            "count": 147,
+            "amount": "17750000"
+          },
+          "queue": {
+            "open": 68,
+            "resolved": 0
+          }
+        },
+        "globex-data": {
+          "requests": 139,
+          "unpaidRequests": 53,
+          "byStatus": {
+            "PAID_DELIVERED": {
+              "count": 74,
+              "onChainAmount": "9800000",
+              "requestedAmount": "9800000"
+            },
+            "PAID_BUT_REJECTED": {
+              "count": 22,
+              "onChainAmount": "2700000",
+              "requestedAmount": "2700000"
+            },
+            "UNCONFIRMED": {
+              "count": 6,
+              "onChainAmount": "0",
+              "requestedAmount": "1000000"
+            },
+            "SETTLEMENT_UNRESOLVED": {
+              "count": 8,
+              "onChainAmount": "0",
+              "requestedAmount": "950000"
+            },
+            "MISMATCH": {
+              "count": 4,
+              "onChainAmount": "0",
+              "requestedAmount": "550000"
+            },
+            "DUPLICATE_PAYMENT": {
+              "count": 5,
+              "onChainAmount": "1400000",
+              "requestedAmount": "700000"
+            },
+            "NOT_PAID": {
+              "count": 20,
+              "onChainAmount": "0",
+              "requestedAmount": "2450000"
+            }
+          },
+          "receipts": {
+            "count": 74,
+            "amount": "9800000"
+          },
+          "queue": {
+            "open": 45,
+            "resolved": 0
+          }
+        }
+      }
+    },
+    {
+      "schema": "replay_c",
+      "orderSeed": 4,
+      "crashAfter": null,
+      "events": 2000,
+      "stepsApplied": 1718,
+      "durationMs": 376,
+      "eventsPerSec": 5319,
+      "totals": {
+        "acme-weather": {
+          "requests": 261,
+          "unpaidRequests": 99,
+          "byStatus": {
+            "PAID_DELIVERED": {
+              "count": 147,
+              "onChainAmount": "17750000",
+              "requestedAmount": "17750000"
+            },
+            "PAID_BUT_REJECTED": {
+              "count": 34,
+              "onChainAmount": "4150000",
+              "requestedAmount": "4150000"
+            },
+            "UNCONFIRMED": {
+              "count": 8,
+              "onChainAmount": "0",
+              "requestedAmount": "1000000"
+            },
+            "SETTLEMENT_UNRESOLVED": {
+              "count": 13,
+              "onChainAmount": "0",
+              "requestedAmount": "1500000"
+            },
+            "MISMATCH": {
+              "count": 6,
+              "onChainAmount": "0",
+              "requestedAmount": "600000"
+            },
+            "DUPLICATE_PAYMENT": {
+              "count": 7,
+              "onChainAmount": "2300000",
+              "requestedAmount": "1150000"
+            },
+            "NOT_PAID": {
+              "count": 46,
+              "onChainAmount": "0",
+              "requestedAmount": "4900000"
+            }
+          },
+          "receipts": {
+            "count": 147,
+            "amount": "17750000"
+          },
+          "queue": {
+            "open": 68,
+            "resolved": 0
+          }
+        },
+        "globex-data": {
+          "requests": 139,
+          "unpaidRequests": 53,
+          "byStatus": {
+            "PAID_DELIVERED": {
+              "count": 74,
+              "onChainAmount": "9800000",
+              "requestedAmount": "9800000"
+            },
+            "PAID_BUT_REJECTED": {
+              "count": 22,
+              "onChainAmount": "2700000",
+              "requestedAmount": "2700000"
+            },
+            "UNCONFIRMED": {
+              "count": 6,
+              "onChainAmount": "0",
+              "requestedAmount": "1000000"
+            },
+            "SETTLEMENT_UNRESOLVED": {
+              "count": 8,
+              "onChainAmount": "0",
+              "requestedAmount": "950000"
+            },
+            "MISMATCH": {
+              "count": 4,
+              "onChainAmount": "0",
+              "requestedAmount": "550000"
+            },
+            "DUPLICATE_PAYMENT": {
+              "count": 5,
+              "onChainAmount": "1400000",
+              "requestedAmount": "700000"
+            },
+            "NOT_PAID": {
+              "count": 20,
+              "onChainAmount": "0",
+              "requestedAmount": "2450000"
+            }
+          },
+          "receipts": {
+            "count": 74,
+            "amount": "9800000"
+          },
+          "queue": {
+            "open": 45,
+            "resolved": 0
+          }
+        }
+      }
+    }
+  ]
+}

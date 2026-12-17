@@ -1,0 +1,334 @@
+{
+  "generatedAt": "2026-12-14T06:47:15.745Z",
+  "seed": 2026,
+  "events": 2000,
+  "detector": {
+    "acme-weather": {
+      "counts": {
+        "PAID_DELIVERED": 147,
+        "PAID_BUT_REJECTED": 34,
+        "UNCONFIRMED": 8,
+        "SETTLEMENT_UNRESOLVED": 13,
+        "MISMATCH": 6,
+        "DUPLICATE_PAYMENT": 7,
+        "NOT_PAID": 46
+      },
+      "expected": {
+        "PAID_DELIVERED": 147,
+        "PAID_BUT_REJECTED": 34,
+        "UNCONFIRMED": 8,
+        "SETTLEMENT_UNRESOLVED": 13,
+        "MISMATCH": 6,
+        "DUPLICATE_PAYMENT": 7,
+        "NOT_PAID": 46
+      },
+      "openQueue": 68,
+      "flagged": [
+        {
+          "key": "pid:pay_914533b10c9b822758e820ff:GAUN2AUEK4FAG35Y4SFW4YADEISFTZ5ZQT5JUWT2DRWJOAPYPGVM55YS",
+          "endpoint": "/weather",
+          "payer": "GAUN2AUEK4FAG35Y4SFW4YADEISFTZ5ZQT5JUWT2DRWJOAPYPGVM55YS",
+          "txHashes": [],
+          "sourceErrors": [
+            "settle_timeout: facilitator did not answer within 30s"
+          ]
+        },
+        {
+          "key": "pid:pay_74a29b9279b628ebed7cfb47:GBI5DUZVJA65G4BZQYIJKD46NFHYMXJZGDOEA7UDWHPVJDRPLBM6TA6P",
+          "endpoint": "/weather",
+          "payer": "GBI5DUZVJA65G4BZQYIJKD46NFHYMXJZGDOEA7UDWHPVJDRPLBM6TA6P",
+          "txHashes": [],
+          "sourceErrors": [
+            "settle_timeout: facilitator did not answer within 30s"
+          ]
+        },
+        {
+          "key": "pid:pay_3177456d690810338a363717:GAS4EX2JPBMFPOEY7BFNMIGG6LGODRSOMOEYQVYT5Y2ZKHKUQ3CYWDIV",
+          "endpoint": "/forecast",
+          "payer": "GAS4EX2JPBMFPOEY7BFNMIGG6LGODRSOMOEYQVYT5Y2ZKHKUQ3CYWDIV",
+          "txHashes": [],
+          "sourceErrors": [
+            "settle_timeout: facilitator did not answer within 30s"
+          ]
+        }
+      ]
+    },
+    "globex-data": {
+      "counts": {
+        "PAID_DELIVERED": 74,
+        "PAID_BUT_REJECTED": 22,
+        "UNCONFIRMED": 6,
+        "SETTLEMENT_UNRESOLVED": 8,
+        "MISMATCH": 4,
+        "DUPLICATE_PAYMENT": 5,
+        "NOT_PAID": 20
+      },
+      "expected": {
+        "PAID_DELIVERED": 74,
+        "PAID_BUT_REJECTED": 22,
+        "UNCONFIRMED": 6,
+        "SETTLEMENT_UNRESOLVED": 8,
+        "MISMATCH": 4,
+        "DUPLICATE_PAYMENT": 5,
+        "NOT_PAID": 20
+      },
+      "openQueue": 45,
+      "flagged": [
+        {
+          "key": "pid:pay_f7051550f93b9883b76c45fe:GCZWIOERR2X5QRTWUMTB75OBIO5NWEG3JIF3RRQHNGLZIXDLNXXM6KBF",
+          "endpoint": "/weather",
+          "payer": "GCZWIOERR2X5QRTWUMTB75OBIO5NWEG3JIF3RRQHNGLZIXDLNXXM6KBF",
+          "txHashes": [
+            "fb332253f7a36aa1e2e40e3e85079647171bb71f97131f6cb17dcb5e023b2911"
+          ],
+          "sourceErrors": [
+            "handler_failed (HTTP 500): report generator failed"
+          ]
+        },
+        {
+          "key": "pid:pay_cc32e839a9c835ebfa31153a:GDYJROEJWJ3UJPH5N5RS3G26UWE7UWQT7PRAOKKAFAKNBOQYCDXT4C2H",
+          "endpoint": "/report",
+          "payer": "GDYJROEJWJ3UJPH5N5RS3G26UWE7UWQT7PRAOKKAFAKNBOQYCDXT4C2H",
+          "txHashes": [
+            "eb7fea0fc2a4c16c1d96c81417635a4a8d730d580a885a0dc49189e8a12f3cc1"
+          ],
+          "sourceErrors": [
+            "handler_failed (HTTP 500): report generator failed"
+          ]
+        },
+        {
+          "key": "pid:pay_ec890885eb99d89e2962b751:GCRUXPVGIO46AABIHJZMYBXFMWUF7MKGECA64KH3JS5QWGNAUUJWDYDY",
+          "endpoint": "/report",
+          "payer": "GCRUXPVGIO46AABIHJZMYBXFMWUF7MKGECA64KH3JS5QWGNAUUJWDYDY",
+          "txHashes": [
+            "a1f463d5272846174644b4904f8a76aa0e727d19d495cd7cf8649b4d1c54715a"
+          ],
+          "sourceErrors": [
+            "handler_failed (HTTP 500): report generator failed"
+          ]
+        }
+      ]
+    }
+  },
+  "detectorExact": true,
+  "resolve": {
+    "key": "pid:pay_ef6f2809419f9b19f822e761:GD2N23MTXVZNKPL2M6OBECD7EVLB2Y4IIILEXOF76DHTTR2DKJ4DIVCL",
+    "action": "refund",
+    "httpStatus": 303,
+    "sourceErrors": [
+      "handler_failed (HTTP 500): report generator failed"
+    ]
+  },
+  "replay": {
+    "first": {
+      "acme-weather": {
+        "requests": 261,
+        "unpaidRequests": 99,
+        "byStatus": {
+          "PAID_DELIVERED": {
+            "count": 147,
+            "onChainAmount": "17750000",
+            "requestedAmount": "17750000"
+          },
+          "PAID_BUT_REJECTED": {
+            "count": 34,
+            "onChainAmount": "4150000",
+            "requestedAmount": "4150000"
+          },
+          "UNCONFIRMED": {
+            "count": 8,
+            "onChainAmount": "0",
+            "requestedAmount": "1000000"
+          },
+          "SETTLEMENT_UNRESOLVED": {
+            "count": 13,
+            "onChainAmount": "0",
+            "requestedAmount": "1500000"
+          },
+          "MISMATCH": {
+            "count": 6,
+            "onChainAmount": "0",
+            "requestedAmount": "600000"
+          },
+          "DUPLICATE_PAYMENT": {
+            "count": 7,
+            "onChainAmount": "2300000",
+            "requestedAmount": "1150000"
+          },
+          "NOT_PAID": {
+            "count": 46,
+            "onChainAmount": "0",
+            "requestedAmount": "4900000"
+          }
+        },
+        "receipts": {
+          "count": 147,
+          "amount": "17750000"
+        },
+        "queue": {
+          "open": 68,
+          "resolved": 0
+        }
+      },
+      "globex-data": {
+        "requests": 139,
+        "unpaidRequests": 53,
+        "byStatus": {
+          "PAID_DELIVERED": {
+            "count": 74,
+            "onChainAmount": "9800000",
+            "requestedAmount": "9800000"
+          },
+          "PAID_BUT_REJECTED": {
+            "count": 22,
+            "onChainAmount": "2700000",
+            "requestedAmount": "2700000"
+          },
+          "UNCONFIRMED": {
+            "count": 6,
+            "onChainAmount": "0",
+            "requestedAmount": "1000000"
+          },
+          "SETTLEMENT_UNRESOLVED": {
+            "count": 8,
+            "onChainAmount": "0",
+            "requestedAmount": "950000"
+          },
+          "MISMATCH": {
+            "count": 4,
+            "onChainAmount": "0",
+            "requestedAmount": "550000"
+          },
+          "DUPLICATE_PAYMENT": {
+            "count": 5,
+            "onChainAmount": "1400000",
+            "requestedAmount": "700000"
+          },
+          "NOT_PAID": {
+            "count": 20,
+            "onChainAmount": "0",
+            "requestedAmount": "2450000"
+          }
+        },
+        "receipts": {
+          "count": 74,
+          "amount": "9800000"
+        },
+        "queue": {
+          "open": 45,
+          "resolved": 0
+        }
+      }
+    },
+    "second": {
+      "acme-weather": {
+        "requests": 261,
+        "unpaidRequests": 99,
+        "byStatus": {
+          "PAID_DELIVERED": {
+            "count": 147,
+            "onChainAmount": "17750000",
+            "requestedAmount": "17750000"
+          },
+          "PAID_BUT_REJECTED": {
+            "count": 34,
+            "onChainAmount": "4150000",
+            "requestedAmount": "4150000"
+          },
+          "UNCONFIRMED": {
+            "count": 8,
+            "onChainAmount": "0",
+            "requestedAmount": "1000000"
+          },
+          "SETTLEMENT_UNRESOLVED": {
+            "count": 13,
+            "onChainAmount": "0",
+            "requestedAmount": "1500000"
+          },
+          "MISMATCH": {
+            "count": 6,
+            "onChainAmount": "0",
+            "requestedAmount": "600000"
+          },
+          "DUPLICATE_PAYMENT": {
+            "count": 7,
+            "onChainAmount": "2300000",
+            "requestedAmount": "1150000"
+          },
+          "NOT_PAID": {
+            "count": 46,
+            "onChainAmount": "0",
+            "requestedAmount": "4900000"
+          }
+        },
+        "receipts": {
+          "count": 147,
+          "amount": "17750000"
+        },
+        "queue": {
+          "open": 67,
+          "resolved": 1
+        }
+      },
+      "globex-data": {
+        "requests": 139,
+        "unpaidRequests": 53,
+        "byStatus": {
+          "PAID_DELIVERED": {
+            "count": 74,
+            "onChainAmount": "9800000",
+            "requestedAmount": "9800000"
+          },
+          "PAID_BUT_REJECTED": {
+            "count": 22,
+            "onChainAmount": "2700000",
+            "requestedAmount": "2700000"
+          },
+          "UNCONFIRMED": {
+            "count": 6,
+            "onChainAmount": "0",
+            "requestedAmount": "1000000"
+          },
+          "SETTLEMENT_UNRESOLVED": {
+            "count": 8,
+            "onChainAmount": "0",
+            "requestedAmount": "950000"
+          },
+          "MISMATCH": {
+            "count": 4,
+            "onChainAmount": "0",
+            "requestedAmount": "550000"
+          },
+          "DUPLICATE_PAYMENT": {
+            "count": 5,
+            "onChainAmount": "1400000",
+            "requestedAmount": "700000"
+          },
+          "NOT_PAID": {
+            "count": 20,
+            "onChainAmount": "0",
+            "requestedAmount": "2450000"
+          }
+        },
+        "receipts": {
+          "count": 74,
+          "amount": "9800000"
+        },
+        "queue": {
+          "open": 45,
+          "resolved": 0
+        }
+      }
+    },
+    "identical": true,
+    "queueBefore": {
+      "open": 68,
+      "resolved": 0
+    },
+    "queueAfter": {
+      "open": 67,
+      "resolved": 1
+    }
+  },
+  "ok": true
+}

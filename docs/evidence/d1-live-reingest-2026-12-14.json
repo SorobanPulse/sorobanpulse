@@ -1,0 +1,34 @@
+{
+  "what": "Read-only live re-ingestion of the day-1 classic payment from the public testnet RPC (packages/evidence-core/test/live.test.ts, LIVE=1)",
+  "rpc": "https://soroban-testnet.stellar.org",
+  "watched": {
+    "contractIds": [
+      "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC"
+    ],
+    "addresses": [
+      "GDGUVTA5PHP2Y35U7OFZLNOOBY4PBDRMLJ23FL6J7CGPLCKWBO5M7RVY"
+    ]
+  },
+  "startLedger": 6125350,
+  "txHash": "b516f449af346bb2f015a770d36c395de438ff4eb242219470f4d209795f2c8d",
+  "stellarExpert": "https://stellar.expert/explorer/testnet/tx/b516f449af346bb2f015a770d36c395de438ff4eb242219470f4d209795f2c8d",
+  "asserted": {
+    "amount": "12345678",
+    "toMuxedId": "424242",
+    "memoType": "text",
+    "memo": "revrecon-day1",
+    "feePayer": "GB6F2S2RIMXEOSVWD3I4B5KCRP4IN2DNHA57P5JWGQ3EOM42Y4PRPYZB"
+  },
+  "runReport": {
+    "status": "ok",
+    "pages": 58,
+    "inserted": 1,
+    "duplicates": 0,
+    "skipped": {},
+    "issues": 0,
+    "gaps": [],
+    "lastLedger": 6241008,
+    "startedAt": "2026-12-14T06:07:50.052Z",
+    "finishedAt": "2026-12-14T06:11:36.887Z"
+  }
+}
