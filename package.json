@@ -1,0 +1,29 @@
+{
+  "name": "sorobanpulse-workspace",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=24.13"
+  },
+  "scripts": {
+    "test": "node --conditions=sorobanpulse-source --env-file-if-exists=.env.local --test 'packages/*/test/**/*.test.ts' 'test/*.test.ts'",
+    "typecheck": "tsc -p .",
+    "lint": "tsc -p . --noUnusedLocals --noUnusedParameters",
+    "setup:accounts": "node --conditions=sorobanpulse-source --env-file-if-exists=.env.local packages/sorobanpulse/demo/setup-accounts.ts",
+    "gate:day5": "node --conditions=sorobanpulse-source --env-file-if-exists=.env.local packages/sorobanpulse/demo/gate-day5.ts",
+    "replay": "node --conditions=sorobanpulse-source --env-file-if-exists=.env.local packages/sorobanpulse/demo/replay.ts",
+    "manifest:live": "node --conditions=sorobanpulse-source --env-file-if-exists=.env.local packages/sorobanpulse/demo/run-manifest.ts",
+    "demo": "node --conditions=sorobanpulse-source --env-file-if-exists=.env.local packages/sorobanpulse/demo/demo.ts",
+    "demo:live": "node --conditions=sorobanpulse-source --env-file-if-exists=.env.local packages/sorobanpulse/demo/live-demo.ts"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.19.5",
+    "@types/pg": "^8.23.1",
+    "typescript": "^7.0.2"
+  }
+}
