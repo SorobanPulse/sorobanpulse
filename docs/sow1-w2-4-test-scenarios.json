@@ -1,0 +1,339 @@
+{
+  "feature_name": "SorobanPulse SOW 1 weeks 2-4: merchant capture, retry correlation, reconciliation, paid-but-rejected detector, replay, dashboard, CSV, package",
+  "feature_type": "payment",
+  "supported_locales": [
+    "en"
+  ],
+  "supports_collaboration": false,
+  "scenarios": [
+    {
+      "id": "H1",
+      "category": "happy_path",
+      "priority": "P0",
+      "automated": true,
+      "name": "Paid request (authorization flow) captured as request, quoted, verified, settled; reconciled PAID_DELIVERED with endpoint and payer attribution"
+    },
+    {
+      "id": "H2",
+      "category": "happy_path",
+      "priority": "P0",
+      "automated": true,
+      "name": "Controlled manifest reconciles every row MATCHED with stellar.expert links (fixture-backed; 50 live payments HELD)"
+    },
+    {
+      "id": "H3",
+      "category": "happy_path",
+      "priority": "P0",
+      "automated": true,
+      "name": "Flagged PAID_BUT_REJECTED item resolved as refund keeps its source error code and leaves the queue; CSV lists receipts with settlement time and integer amounts"
+    },
+    {
+      "id": "E1",
+      "category": "edge",
+      "priority": "P0",
+      "automated": true,
+      "name": "HTTP retries carrying one payment-identifier collapse into one logical request with attempt count N"
+    },
+    {
+      "id": "E2",
+      "category": "edge",
+      "priority": "P0",
+      "automated": true,
+      "name": "Settle timeout with no tx hash: transfer found by (payer, auth nonce) gives PAID_BUT_REJECTED"
+    },
+    {
+      "id": "E3",
+      "category": "edge",
+      "priority": "P0",
+      "automated": true,
+      "name": "Upfront flow: settled, then handler failed (canceled handler_failed, status 500) gives PAID_BUT_REJECTED"
+    },
+    {
+      "id": "E4",
+      "category": "edge",
+      "priority": "P0",
+      "automated": true,
+      "name": "Settle failed, no transfer, ingestion checkpoint past the auth expiration ledger gives NOT_PAID with no queue item"
+    },
+    {
+      "id": "E5",
+      "category": "edge",
+      "priority": "P0",
+      "automated": true,
+      "name": "Settle failed, no transfer, checkpoint before expiration gives SETTLEMENT_UNRESOLVED in the queue"
+    },
+    {
+      "id": "E6",
+      "category": "edge",
+      "priority": "P1",
+      "automated": true,
+      "name": "Two confirmed transfers for one logical request (client re-signed) give DUPLICATE_PAYMENT"
+    },
+    {
+      "id": "E7",
+      "category": "edge",
+      "priority": "P1",
+      "automated": true,
+      "name": "Same address authorizing two nonces in one tx: transfer auth_nonce is NULL (unknown), never guessed"
+    },
+    {
+      "id": "E8",
+      "category": "edge",
+      "priority": "P1",
+      "automated": true,
+      "name": "Payment payload without a decodable Soroban address auth: nonce and expiration NULL, capture still records"
+    },
+    {
+      "id": "E9",
+      "category": "edge",
+      "priority": "P2",
+      "automated": true,
+      "name": "Amount above 2^53 appears in CSV as an exact integer string"
+    },
+    {
+      "id": "E10",
+      "category": "edge",
+      "priority": "P2",
+      "automated": true,
+      "name": "Endpoint attribution strips the query string and groups by path"
+    },
+    {
+      "id": "E11",
+      "category": "edge",
+      "priority": "P0",
+      "automated": true,
+      "name": "Settlement signed with protocol-30 address-v2 credentials (as the public facilitator does) yields the payer's auth nonce and expiration"
+    },
+    {
+      "id": "R1",
+      "category": "error",
+      "priority": "P0",
+      "automated": true,
+      "name": "Request or quote capture write fails: merchant response unaffected, onError called"
+    },
+    {
+      "id": "R2",
+      "category": "error",
+      "priority": "P0",
+      "automated": true,
+      "name": "Settled event with no transfer ingested yet is UNCONFIRMED in the queue, never unpaid or zero"
+    },
+    {
+      "id": "R3",
+      "category": "error",
+      "priority": "P0",
+      "automated": true,
+      "name": "Settled but on-chain amount differs: MISMATCH queue item with reasons"
+    },
+    {
+      "id": "R4",
+      "category": "error",
+      "priority": "P0",
+      "automated": true,
+      "name": "Resolve with an invalid action: 400, nothing written"
+    },
+    {
+      "id": "R5",
+      "category": "error",
+      "priority": "P0",
+      "automated": true,
+      "name": "Resolve a key that is not an open queue item of this merchant: 404"
+    },
+    {
+      "id": "R6",
+      "category": "error",
+      "priority": "P0",
+      "automated": true,
+      "name": "Manifest row whose payment never reached the ledger: report says MISSING and the run exits non-zero"
+    },
+    {
+      "id": "R7",
+      "category": "error",
+      "priority": "P0",
+      "automated": true,
+      "name": "Manifest row with an on-chain amount different from the manifest: MISMATCH(amount)"
+    },
+    {
+      "id": "R8",
+      "category": "error",
+      "priority": "P0",
+      "automated": true,
+      "name": "Replay killed midway then rerun: totals identical to an uninterrupted run (restart without double counting)"
+    },
+    {
+      "id": "R9",
+      "category": "error",
+      "priority": "P1",
+      "automated": true,
+      "name": "Dashboard DB error returns a generic 500 without stack traces or connection strings"
+    },
+    {
+      "id": "R10",
+      "category": "error",
+      "priority": "P1",
+      "automated": true,
+      "name": "Verify failure or cancel before any settle, no transfer: NOT_PAID, not queued"
+    },
+    {
+      "id": "M1",
+      "category": "empty",
+      "priority": "P0",
+      "automated": true,
+      "name": "Merchant with no events: dashboard shows empty-state messages; CSV is header only"
+    },
+    {
+      "id": "M2",
+      "category": "empty",
+      "priority": "P1",
+      "automated": true,
+      "name": "After resolving the last queue item the queue shows its empty-state message"
+    },
+    {
+      "id": "C1",
+      "category": "concurrent",
+      "priority": "P0",
+      "automated": true,
+      "name": "2,000-event replay with duplicates and reordering: identical totals on three runs with different orders"
+    },
+    {
+      "id": "C2",
+      "category": "concurrent",
+      "priority": "P0",
+      "automated": true,
+      "name": "Delayed settlement: UNCONFIRMED before the transfer is ingested, PAID_DELIVERED after; final totals equal"
+    },
+    {
+      "id": "C3",
+      "category": "concurrent",
+      "priority": "P0",
+      "automated": true,
+      "name": "Same queue item resolved twice concurrently: one resolution row, second gets 409"
+    },
+    {
+      "id": "C4",
+      "category": "concurrent",
+      "priority": "P0",
+      "automated": true,
+      "name": "Duplicate delivery of one merchant event (same event key): one row"
+    },
+    {
+      "id": "C5",
+      "category": "concurrent",
+      "priority": "P2",
+      "automated": true,
+      "name": "Two merchants' ingestion streams run concurrently without blocking each other"
+    },
+    {
+      "id": "A1",
+      "category": "a11y",
+      "priority": "P1",
+      "automated": true,
+      "name": "Dashboard tables have captions and th scope; statuses are text, not colour only"
+    },
+    {
+      "id": "A2",
+      "category": "a11y",
+      "priority": "P1",
+      "automated": true,
+      "name": "Resolve controls are native labelled select and button elements (keyboard operable)"
+    },
+    {
+      "id": "A3",
+      "category": "a11y",
+      "priority": "P2",
+      "automated": true,
+      "name": "Page has lang, title, a main landmark and a skip link"
+    },
+    {
+      "id": "A4",
+      "category": "a11y",
+      "priority": "P2",
+      "automated": false,
+      "name": "Visible focus outline; no animation (reduced motion safe); contrast checked manually"
+    },
+    {
+      "id": "X1",
+      "category": "security",
+      "priority": "P0",
+      "automated": true,
+      "name": "Dashboard requires Basic auth for the merchant; missing or wrong credentials give 401"
+    },
+    {
+      "id": "X2",
+      "category": "security",
+      "priority": "P0",
+      "automated": true,
+      "name": "Merchant A credentials cannot view, export or resolve merchant B items"
+    },
+    {
+      "id": "X3",
+      "category": "security",
+      "priority": "P0",
+      "automated": true,
+      "name": "Two merchants sharing a payment-identifier or tx hash never cross totals or queues"
+    },
+    {
+      "id": "X4",
+      "category": "security",
+      "priority": "P0",
+      "automated": true,
+      "name": "Attacker-controlled strings (facilitator error, endpoint, payer) are HTML-escaped (XSS)"
+    },
+    {
+      "id": "X5",
+      "category": "security",
+      "priority": "P0",
+      "automated": true,
+      "name": "CSV cells starting with = + - @ are neutralized (formula injection)"
+    },
+    {
+      "id": "X6",
+      "category": "security",
+      "priority": "P1",
+      "automated": true,
+      "name": "Cross-site POST to resolve is rejected"
+    },
+    {
+      "id": "X7",
+      "category": "security",
+      "priority": "P0",
+      "automated": true,
+      "name": "Manifest report, replay log and demo evidence never contain secret seeds"
+    },
+    {
+      "id": "X8",
+      "category": "security",
+      "priority": "P1",
+      "automated": true,
+      "name": "Same payment-identifier from two payers is not merged into one logical request"
+    },
+    {
+      "id": "X9",
+      "category": "security",
+      "priority": "P0",
+      "automated": true,
+      "name": "A payer-to-merchant transfer with a different auth nonce does not confirm another request (no fuzzy payer+amount matching)"
+    },
+    {
+      "id": "X10",
+      "category": "security",
+      "priority": "P1",
+      "automated": true,
+      "name": "Packed evidence-core tarball holds only dist, schema, README, LICENSE, package.json (no env files, no tests)"
+    },
+    {
+      "id": "P1",
+      "category": "performance",
+      "priority": "P2",
+      "automated": true,
+      "name": "2,000-event replay duration and events/s are measured and logged (not gated)"
+    },
+    {
+      "id": "P2",
+      "category": "performance",
+      "priority": "P2",
+      "automated": true,
+      "name": "Detector reads one merchant's state in a fixed number of queries regardless of event count"
+    }
+  ]
+}
